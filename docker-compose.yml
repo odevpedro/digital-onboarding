@@ -90,6 +90,7 @@ services:
       SPRING_RABBITMQ_PORT: 5672
       SPRING_RABBITMQ_USERNAME: onboarding
       SPRING_RABBITMQ_PASSWORD: onboarding
+      ONBOARDING_NUCLEO_VALIDACAO_URL: http://nucleo-validacao-mock:8081
       ONBOARDING_STORAGE_MINIO_URL: http://minio:9000
       ONBOARDING_STORAGE_MINIO_ACCESS-KEY: minioadmin
       ONBOARDING_STORAGE_MINIO_SECRET-KEY: minioadmin
@@ -145,6 +146,17 @@ services:
     logging: *default-logging
 
   nucleo-validacao-mock:
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import sys, json, urllib.request as u; data = json.load(u.urlopen('http://127.0.0.1:8081/health', timeout=2)); sys.exit(0 if data.get('status') == 'UP' else 1)"
+      interval: 3s
+      timeout: 3s
+      retries: 10
+    environment:
+      MOCK_RESULTADO: ${MOCK_RESULTADO:-APROVADO}
     build:
       context: nucleo-validacao-mock
       dockerfile: Dockerfile
