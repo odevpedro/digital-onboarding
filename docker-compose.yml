@@ -90,6 +90,7 @@ services:
       SPRING_RABBITMQ_PORT: 5672
       SPRING_RABBITMQ_USERNAME: onboarding
       SPRING_RABBITMQ_PASSWORD: onboarding
+      ONBOARDING_NUCLEO_VALIDACAO_URL: http://nucleo-validacao-mock:8081
       ONBOARDING_STORAGE_MINIO_URL: http://minio:9000
       ONBOARDING_STORAGE_MINIO_ACCESS-KEY: minioadmin
       ONBOARDING_STORAGE_MINIO_SECRET-KEY: minioadmin
@@ -145,6 +146,8 @@ services:
     logging: *default-logging
 
   nucleo-validacao-mock:
+    environment:
+      MOCK_RESULTADO: ${MOCK_RESULTADO:-APROVADO}
     build:
       context: nucleo-validacao-mock
       dockerfile: Dockerfile

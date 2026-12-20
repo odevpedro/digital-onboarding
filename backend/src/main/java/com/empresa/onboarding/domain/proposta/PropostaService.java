@@ -41,7 +41,7 @@ public class PropostaService {
         proposta.setCriadoEm(LocalDateTime.now());
         proposta.setAtualizadoEm(LocalDateTime.now());
         repository.save(proposta);
-        log.info("Proposta criada: id={}, cpfCnpj={}", proposta.getId(), cpfCnpj);
+        log.info("Proposta criada: id={}, correlationId={}", proposta.getId(), correlationId);
         return proposta;
     }
 

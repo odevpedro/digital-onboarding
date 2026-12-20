@@ -201,17 +201,25 @@ Acessar:
 
 ```bash
 docker compose up -d postgres minio rabbitmq prometheus grafana
-cd backend && ./mvnw spring-boot:run
+cd backend && mvn spring-boot:run
 cd frontend && npm install && npm start
 ```
 
 ## Testes
 
 ```bash
-cd backend && ./mvnw test
+cd backend && mvn test
 # Com Testcontainers (PostgreSQL em container):
-./mvnw test -Dspring.profiles.active=test
+mvn test -Dspring.profiles.active=test
 ```
+
+### Contrato do simulador de validação
+
+O mock local responde ao grupo 100. Para simular uma negativa, rode
+`MOCK_RESULTADO=REPROVADO docker compose up -d nucleo-validacao-mock` no Git Bash.
+Use `INDISPONIVEL` para HTTP 503 ou `APROVADO` para restaurar o cenário padrão.
+Execute `python -m unittest discover -s nucleo-validacao-mock` para validar as respostas HTTP.
+Esses testes não exigem Oracle e não verificam a persistência da proposta.
 
 ## Decisões Técnicas
 
