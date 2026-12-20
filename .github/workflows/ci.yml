@@ -19,8 +19,8 @@ jobs:
       - run: docker compose config --quiet
       - name: Verify the mock contract through Docker Compose
         run: |
-          docker compose up -d --build nucleo-validacao-mock
-          curl --fail --retry 8 --retry-connrefused --retry-delay 1 --max-time 5 \
+          docker compose up --build --wait --wait-timeout 60 nucleo-validacao-mock
+          curl --fail --silent --show-error --max-time 5 \
             -H 'Content-Type: application/json' -H 'X-Correlation-Id: ci-1' \
             -d '{"idGrupoValidacao":100}' http://localhost:8081/api/nucleo-validacao/executar \
             -o /tmp/decision.json

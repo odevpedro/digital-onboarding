@@ -13,7 +13,7 @@ O grupo suportado é o 100. O simulador devolve o valor de `X-Correlation-Id` no
 ## Reproduzir no Git Bash
 
 ```bash
-docker compose up -d --build nucleo-validacao-mock
+docker compose up --build --wait --wait-timeout 60 nucleo-validacao-mock
 curl -i -H 'Content-Type: application/json' -H 'X-Correlation-Id: demo-1' -d '{"idGrupoValidacao":100}' http://localhost:8081/api/nucleo-validacao/executar
 docker compose stop nucleo-validacao-mock
 ```
