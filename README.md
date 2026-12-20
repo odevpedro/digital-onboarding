@@ -234,3 +234,7 @@ Esses testes não exigem Oracle e não verificam a persistência da proposta.
 - **RegrasRegulatoriasFacade**: centraliza todo uso do `bacen-regulatorio`; os controllers nunca acessam diretamente
 - **RabbitMQ**: outbox events publicados em exchange `outbox.exchange` com routing key `outbox.routing.{eventType}`
 - **Containerização**: todos os serviços empacotados com Docker e orquestrados via docker-compose
+
+## Contrato do simulador de validação
+
+[Contrato do simulador de validação](docs/contrato-simulador.md)
